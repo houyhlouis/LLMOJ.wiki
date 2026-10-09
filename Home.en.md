@@ -1,0 +1,25 @@
+# LLMOJ Wiki
+
+[简体中文](https://github.com/houyhlouis/LLMOJ/wiki/Home) | English
+
+LLMOJ is an AI-assisted online judge based on LibreOJ. Start with [Configuration overview](https://github.com/houyhlouis/LLMOJ/wiki/Configuration) to find a setting, or the installation guide for a new deployment. After changing CPU or RAM capacity, follow [Judge configuration and resizing](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration) to update execution slots, CPU affinity, and systemd units together.
+
+| Topic | Page |
+| --- | --- |
+| Installation entry points, every flag, and retries | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) |
+| Backend YAML: accounts, security, database, mail, storage, contests, and presentation | [Backend-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration) |
+| Judge YAML, CPU/RAM resizing, service units, verification, and rollback | [Judge-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration) |
+| Per-user AI models, search, permissions, and jobs | [AI](https://github.com/houyhlouis/LLMOJ/wiki/AI) |
+| AI directories, sandbox communication, key persistence, and environment | [AI-Environment](https://github.com/houyhlouis/LLMOJ/wiki/AI-Environment) |
+| Runtime, installation, and build environment variables; maintenance tool arguments | [Environment](https://github.com/houyhlouis/LLMOJ/wiki/Environment) |
+| Local frontend builds and optional CDN/bootstrap settings | [Frontend-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Frontend-Configuration) |
+| Nginx, MariaDB, Redis, MinIO, systemd, and post-install changes | [Operations-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration) |
+| Distributed workflow diagrams and node responsibilities | [Distributed-Judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging) |
+| Remote judge setup and connection checks | [Remote-Judge](https://github.com/houyhlouis/LLMOJ/wiki/Remote-Judge) |
+| Docker package sources and registry mirrors | [Docker-Sources](https://github.com/houyhlouis/LLMOJ/wiki/Docker-Sources) |
+| Domains, TLS, and external reverse proxies | [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS) |
+| Updating documentation with GitHub Desktop and publishing the Wiki | [Publishing](https://github.com/houyhlouis/LLMOJ/wiki/Publishing) |
+
+The full installation includes the website, storage, and a local judge, with optional remote judges. `--role web` does not build a local rootfs; remote submission judging currently does not replace the local worker required for AI verification and data generation.
+
+Existing configuration fields retain their audited references. The CPU-minus-two capacity policy, database initialization fix and maintained resize script are pending changes based on `f302111a01fdfd11a0ab555d9470233edea06d76`; new-file links use `main` until published. Deployment and functional validation have been performed on Ubuntu 24.04 amd64; see [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) for version and test boundaries. The main project uses MIT; upstream components retain their own licenses.

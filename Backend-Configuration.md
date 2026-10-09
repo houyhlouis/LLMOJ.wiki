@@ -1,6 +1,6 @@
 # Complete backend configuration reference
 
-[中文](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration.zh-CN) · [Wiki home](https://github.com/houyhlouis/LLMOJ/wiki/Home)
+[中文](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration.zh-CN) · [Wiki home](https://github.com/houyhlouis/LLMOJ/wiki/Home.en)
 
 Audited against `43a88bdd62fbf200889b36932fa921439a293190`. This page covers all 110 leaf fields of `AppConfig`, its structural objects and open dictionaries. It documents server-wide `backend.yaml`, not every problem or contest business setting.
 
