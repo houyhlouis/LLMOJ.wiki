@@ -14,7 +14,9 @@
 - [评测端完整配置与 CPU 扩缩容](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN)
 - [基础服务与安装后运维配置](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN)
 - [发布源码、版本与 GitHub Wiki](https://github.com/houyhlouis/LLMOJ/wiki/Publishing.zh-CN)
+- [新用户注册审核](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval.zh-CN)
 - [独立评测机安装](https://github.com/houyhlouis/LLMOJ/wiki/Remote-Judge.zh-CN)
+- [保留配置与数据的一键升级](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN)
 
 English
 
@@ -32,4 +34,6 @@ English
 - [Complete judge configuration and CPU resizing](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration)
 - [Infrastructure and post-install operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration)
 - [Source, release and GitHub Wiki publishing](https://github.com/houyhlouis/LLMOJ/wiki/Publishing)
+- [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval)
 - [Independent judge installation](https://github.com/houyhlouis/LLMOJ/wiki/Remote-Judge)
+- [Upgrading while preserving configuration and data](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade)
