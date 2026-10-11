@@ -6,7 +6,7 @@ LLMOJ is an AI-assisted online judge based on LibreOJ. Start with [Configuration
 
 | Topic | Page |
 | --- | --- |
-| Registration policy and delegated review | [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) |
+| Website registration settings and delegated review | [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) |
 | Preserve configuration/data while upgrading; compatibility and rollback | [Upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade) |
 | Installation entry points, every flag, and retries | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) |
 | Backend YAML: accounts, security, database, mail, storage, contests, and presentation | [Backend-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration) |
