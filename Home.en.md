@@ -4,8 +4,18 @@
 
 LLMOJ is an AI-assisted online judge based on LibreOJ. Start with [Configuration overview](https://github.com/houyhlouis/LLMOJ/wiki/Configuration) to find a setting, or the installation guide for a new deployment. After changing CPU or RAM capacity, follow [Judge configuration and resizing](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration) to update execution slots, CPU affinity, and systemd units together.
 
+Open the member list (`/u`) using **View all** at the top-right of the site's **Top Users** panel. Members no longer appears in the top navigation. The button is shown only to users with the `ViewUsers` privilege.
+
 | Topic | Page |
 | --- | --- |
+| Private teams from your profile, ID-based admission, review and resources | [Teams](https://github.com/houyhlouis/LLMOJ/wiki/Teams) |
+| Solutions inside problem pages, My discussions and verified AI classification | [Solutions](https://github.com/houyhlouis/LLMOJ/wiki/Solutions) |
+| Submission previews, live feedback, permissions and full-page links | [Submissions](https://github.com/houyhlouis/LLMOJ/wiki/Submissions) |
+| Zero-score cheating moderation, retained evidence and rejudge recovery | [Fake moderation](https://github.com/houyhlouis/LLMOJ/wiki/Submission-Moderation) |
+| Scoring and feedback for NOI / OI, IOI, ICPC and Strict IOI | [Contest rules](https://github.com/houyhlouis/LLMOJ/wiki/Contest-Rules) |
+| Submission-detail Hacks, STD code editor, results and filters | [Hacks](https://github.com/houyhlouis/LLMOJ/wiki/Hacks) |
+| Optional NOI Self Eval, make/std editors, formal SPJ and whole-contest quotas | [Self-evaluation](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation) |
+| Database and judge-task migration for community and contest features | [Community upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade) |
 | Website registration settings and delegated review | [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) |
 | Preserve configuration/data while upgrading; compatibility and rollback | [Upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade) |
 | Installation entry points, every flag, and retries | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) |

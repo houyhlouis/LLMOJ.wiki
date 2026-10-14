@@ -4,8 +4,18 @@
 
 LLMOJ 是基于 LibreOJ 的 AI 辅助在线评测平台。从 [配置总览](https://github.com/houyhlouis/LLMOJ/wiki/Configuration.zh-CN) 查找配置项，首次部署从安装教程开始。CPU 核心数或内存调整后，请按 [评测配置与扩缩容](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN) 同步更新执行槽、CPU 绑定和 systemd 单元。
 
+用户列表从网站首页“排名”面板右上角的“查看全部”按钮进入（`/u`），顶部导航栏不再提供用户入口。该按钮仅对具有 `ViewUsers` 权限的用户显示。
+
 | 场景 | 页面 |
 | --- | --- |
+| 个人主页的私人团队、编号加入、审核、分组与资源 | [团队](https://github.com/houyhlouis/LLMOJ/wiki/Teams.zh-CN) |
+| 题目页内题解、我的讨论及旧 AI 题解分类 | [题解](https://github.com/houyhlouis/LLMOJ/wiki/Solutions.zh-CN) |
+| 提交列表悬浮详情、实时结果、权限与原页面入口 | [提交预览](https://github.com/houyhlouis/LLMOJ/wiki/Submissions.zh-CN) |
+| 作弊记录归零、证据保留和管理员重评恢复 | [Fake 评测](https://github.com/houyhlouis/LLMOJ/wiki/Submission-Moderation.zh-CN) |
+| NOI / OI、IOI、ICPC 与严格 IOI 的计分和反馈 | [比赛赛制](https://github.com/houyhlouis/LLMOJ/wiki/Contest-Rules.zh-CN) |
+| 提交详情 Hack、题目 STD 编辑、结果列表与筛选 | [Hack](https://github.com/houyhlouis/LLMOJ/wiki/Hacks.zh-CN) |
+| NOI 比赛可选 Self Eval、make/std 编辑、正式 SPJ 与全场额度 | [自测](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation.zh-CN) |
+| 社区功能、比赛和评测任务扩展的迁移与升级兼容 | [社区功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN) |
 | 网页注册设置、委派审核、待审核申请限制 | [注册审核](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval.zh-CN) |
 | 保留配置与数据升级、兼容检查和回滚 | [一键升级](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN) |
 | 安装入口、全部参数和安装重试 | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation.zh-CN) |
