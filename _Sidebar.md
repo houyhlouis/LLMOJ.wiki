@@ -24,6 +24,7 @@
 - [评测记录 Fake](https://github.com/houyhlouis/LLMOJ/wiki/Submission-Moderation.zh-CN)
 - [评测记录预览](https://github.com/houyhlouis/LLMOJ/wiki/Submissions.zh-CN)
 - [团队](https://github.com/houyhlouis/LLMOJ/wiki/Teams.zh-CN)
+- [两步验证](https://github.com/houyhlouis/LLMOJ/wiki/Two-Factor-Sign-In.zh-CN)
 - [保留配置与数据的一键升级](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN)
 
 English
@@ -52,4 +53,5 @@ English
 - [Fake submission moderation](https://github.com/houyhlouis/LLMOJ/wiki/Submission-Moderation)
 - [Submission previews](https://github.com/houyhlouis/LLMOJ/wiki/Submissions)
 - [Teams](https://github.com/houyhlouis/LLMOJ/wiki/Teams)
+- [Two-factor sign-in](https://github.com/houyhlouis/LLMOJ/wiki/Two-Factor-Sign-In)
 - [Upgrading while preserving configuration and data](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade)

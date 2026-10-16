@@ -17,6 +17,7 @@ Open the member list (`/u`) using **View all** at the top-right of the site's **
 | Optional NOI Self Eval, make/std editors, formal SPJ and whole-contest quotas | [Self-evaluation](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation) |
 | Database and judge-task migration for community and contest features | [Community upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade) |
 | Website registration settings and delegated review | [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) |
+| Authenticator codes, passkeys, recovery codes and confirming sensitive changes | [Two-factor sign-in](https://github.com/houyhlouis/LLMOJ/wiki/Two-Factor-Sign-In) |
 | Preserve configuration/data while upgrading; compatibility and rollback | [Upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade) |
 | Installation entry points, every flag, and retries | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) |
 | Backend YAML: accounts, security, database, mail, storage, contests, and presentation | [Backend-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration) |

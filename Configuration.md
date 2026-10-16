@@ -11,6 +11,7 @@ This reference is checked against the installer, schemas, examples, consumers, a
 | [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) | Installation entry points, every flag, and retries |
 | [Backend-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration) | Backend YAML: accounts, security, database, mail, storage, contests, and presentation |
 | [Registration-Approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) | Website registration policy, YAML fallback and delegated review |
+| [Two-Factor-Sign-In](https://github.com/houyhlouis/LLMOJ/wiki/Two-Factor-Sign-In) | Per-user authenticator codes and passkeys, recovery, and the `two-factor.key` file; no YAML setting |
 | [Judge-Configuration](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration) | Judge YAML, CPU/RAM resizing, service units, verification, and rollback |
 | [AI](https://github.com/houyhlouis/LLMOJ/wiki/AI) | Per-user AI models, search, permissions, and jobs |
 | [AI-Environment](https://github.com/houyhlouis/LLMOJ/wiki/AI-Environment) | AI directories, sandbox communication, key persistence, and environment |
