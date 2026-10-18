@@ -15,6 +15,7 @@
 | `LIBREOJ_JUDGE_LOG_LEVEL` | 评测机日志级别：`error`、`warn`、`info`（默认）或 `debug` |
 | `LIBREOJ_SCHEMA_SYNC` | 后端启动时是否可以修改数据库结构。安装的服务只有在它恰好为 `1` 时才会这样做；`0` 在所有环境中都关闭。安装时用 `deploy/initialize-schema.mjs` 创建数据库，[升级器](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN)执行经过检查的修改并把它设为 `0`。不要为了绕过升级器的检查而打开它 |
 | `LIBREOJ_LOG_SQL` | 记录每条 SQL 查询。任何非空值都会开启，包括 `0` 或 `false`；删除该变量即可关闭 |
+| `LIBREOJ_SLOW_QUERY_MS` | 记录耗时达到该毫秒数的 SQL 查询（不含参数）；默认 `1000`。每分钟最多记录 10 条；[指标](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#指标)统计全部 |
 | `NODE_ENV` | 安装的服务中为 `production`，此时后端只记录警告和错误 |
 | `NODE_OPTIONS` | 安装的服务中为 `--max-old-space-size=512`，构建时为 `2300`：Node.js 堆内存大小（MiB），不是进程或其运行的程序的总内存 |
 | `UV_THREADPOOL_SIZE` | 评测机线程池，至少为评测槽数的两倍加二；由评测配置设置。见[评测配置](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN) |
@@ -84,6 +85,8 @@ AI 相关变量 `HYHOJ_AI_STATE_DIR`、`HYHOJ_AI_GENERATED_DIR`、`HYHOJ_AI_SAMP
 | `deploy/sandbox/self-test.sh` | 用已安装的评测机评测几份固定程序以检查沙箱：`--prefix`、`--only cpp,java,…`。评测机有变化时升级器会运行它 |
 | `deploy/sandbox/verify-installed.mjs` | 对安装（`--root`，默认 `/opt/LLMOJ`）运行真实的沙箱检查 |
 | `deploy/backup.sh` | 备份站点（`--prefix`），见[安装后运维](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#备份) |
+| `deploy/verify-backup.sh`、`deploy/verify-backup.zh-CN.sh` | 检查备份能否恢复，不影响网站：`BACKUP`、`--prefix`、`--work-dir`（默认 `/var/tmp`）、`--keep`。见[安装后运维](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#检查备份) |
+| `deploy/doctor.sh`、`deploy/doctor.zh-CN.sh` | 只读检查安装的健康状况：`--prefix`、`--json`。见[安装后运维](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#运行-doctor) |
 | `deploy/bootstrap-admin.mjs` | 创建第一个管理员：`--root`、`--config`、`--email`（默认 `admin@localhost.invalid`）、`--show-credentials`。它不能用来重置密码 |
 | `deploy/bootstrap-services.mjs` | 由安装器使用：`--root` 和 `--phase storage\|judge\|verify-judge` 分别创建存储桶、注册本机评测机或检查其连接 |
 | `deploy/initialize-mariadb.py` | 由安装器用于创建数据库（`--root`），见[安装](https://github.com/houyhlouis/LLMOJ/wiki/Installation.zh-CN#mariadb-初始化失败与安全重试) |

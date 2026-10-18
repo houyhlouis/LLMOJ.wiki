@@ -15,6 +15,7 @@ Setting a variable in your shell doesn't affect a running service. To change a s
 | `LIBREOJ_JUDGE_LOG_LEVEL` | Judge log level: `error`, `warn`, `info` (default) or `debug` |
 | `LIBREOJ_SCHEMA_SYNC` | Whether the backend may change the database structure when it starts. Installed services never do this unless it's exactly `1`; `0` turns it off everywhere. Installations create the database with `deploy/initialize-schema.mjs`, and the [upgrader](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade) applies checked changes and sets this to `0`. Don't turn it on to get round the upgrader's checks. |
 | `LIBREOJ_LOG_SQL` | Log every SQL query. Any non-empty value turns it on, even `0` or `false`; remove the variable to turn it off. |
+| `LIBREOJ_SLOW_QUERY_MS` | Log SQL queries that take at least this many milliseconds, without their parameters; `1000` by default. At most 10 are logged a minute; [metrics](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#metrics) count all of them. |
 | `NODE_ENV` | `production` in the installed services, which also makes the backend log only warnings and errors |
 | `NODE_OPTIONS` | `--max-old-space-size=512` in the installed services and `2300` for builds: the Node.js heap size in MiB, not the total memory of the process or of programs it runs |
 | `UV_THREADPOOL_SIZE` | Judge thread pool, at least twice the number of judge slots plus two; the judge configuration sets it. See [Judge configuration](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration). |
@@ -84,6 +85,8 @@ Variables used only by tests are listed in the [development guide](https://githu
 | `deploy/sandbox/self-test.sh` | Judge a few fixed programs with the installed judge to check the sandbox: `--prefix`, `--only cpp,java,…`. The upgrader runs it when the judge changes. |
 | `deploy/sandbox/verify-installed.mjs` | Run real sandbox checks against the installation (`--root`, default `/opt/LLMOJ`) |
 | `deploy/backup.sh` | Back up the site (`--prefix`); see [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#backups) |
+| `deploy/verify-backup.sh`, `deploy/verify-backup.zh-CN.sh` | Check that a backup can be restored, without touching the site: `BACKUP`, `--prefix`, `--work-dir` (default `/var/tmp`), `--keep`. See [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#verifying-a-backup). |
+| `deploy/doctor.sh`, `deploy/doctor.zh-CN.sh` | Read-only health report of the installation: `--prefix`, `--json`. See [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#doctor). |
 | `deploy/bootstrap-admin.mjs` | Create the first administrator: `--root`, `--config`, `--email` (default `admin@localhost.invalid`), `--show-credentials`. It isn't a way to reset a password. |
 | `deploy/bootstrap-services.mjs` | Used by the installer: `--root` and `--phase storage\|judge\|verify-judge` create the storage bucket, register the local judge, or check its connection |
 | `deploy/initialize-mariadb.py` | Used by the installer to create the database (`--root`); see [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation#mariadb-initialization-failures-and-safe-retries) |

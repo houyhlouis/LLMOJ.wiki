@@ -13,7 +13,8 @@ LLMOJ is an online judge based on LibreOJ, with AI tools for problem setting. Ne
 | [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade) | The database changes of LLMOJ's features, and applying them to a custom installation |
 | [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS) | Domains, TLS certificates and external reverse proxies |
 | [Docker sources](https://github.com/houyhlouis/LLMOJ/wiki/Docker-Sources) | Docker package sources and registry mirrors |
-| [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration) | Nginx, MariaDB, Redis, MinIO and systemd after installation; backups and counts |
+| [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration) | Nginx, MariaDB, Redis, MinIO and systemd after installation; health checks, backups and counts |
+| [Capacity](https://github.com/houyhlouis/LLMOJ/wiki/Capacity) | How a small site performed under a measured load, before and after this release |
 
 ## Using LLMOJ
 

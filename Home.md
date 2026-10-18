@@ -13,7 +13,8 @@ LLMOJ 是基于 LibreOJ 的在线评测系统，提供 AI 辅助出题功能。�
 | [功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN) | LLMOJ 各项功能的数据库修改，以及在自定义安装上应用它们 |
 | [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS.zh-CN) | 域名、TLS 证书和外部反向代理 |
 | [Docker 源](https://github.com/houyhlouis/LLMOJ/wiki/Docker-Sources.zh-CN) | Docker 软件包源和镜像加速源 |
-| [运维配置](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN) | 安装后的 Nginx、MariaDB、Redis、MinIO 与 systemd；备份与计数修正 |
+| [运维配置](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN) | 安装后的 Nginx、MariaDB、Redis、MinIO 与 systemd；健康检查、备份与计数修正 |
+| [容量](https://github.com/houyhlouis/LLMOJ/wiki/Capacity.zh-CN) | 小型网站在实测负载下的表现，以及本版本前后的对比 |
 
 ## 使用
 
