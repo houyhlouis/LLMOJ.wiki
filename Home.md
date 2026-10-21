@@ -14,6 +14,7 @@ LLMOJ 是基于 LibreOJ 的在线评测系统，提供 AI 辅助出题功能。�
 | [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS.zh-CN) | 域名、TLS 证书和外部反向代理 |
 | [Docker 源](https://github.com/houyhlouis/LLMOJ/wiki/Docker-Sources.zh-CN) | Docker 软件包源和镜像加速源 |
 | [运维配置](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN) | 安装后的 Nginx、MariaDB、Redis、MinIO 与 systemd；健康检查、备份与计数修正 |
+| [运维手册](https://github.com/houyhlouis/LLMOJ/wiki/Runbook.zh-CN) | doctor 发出警告、指标越界或用户报告问题时该怎么办 |
 | [容量](https://github.com/houyhlouis/LLMOJ/wiki/Capacity.zh-CN) | 小型网站在实测负载下的表现，以及本版本前后的对比 |
 
 ## 使用
@@ -57,6 +58,7 @@ LLMOJ 是基于 LibreOJ 的在线评测系统，提供 AI 辅助出题功能。�
 | [前端配置](https://github.com/houyhlouis/LLMOJ/wiki/Frontend-Configuration.zh-CN) | 本地构建前端；可选的 CDN 设置 |
 | [环境变量](https://github.com/houyhlouis/LLMOJ/wiki/Environment.zh-CN) | 运行、安装和构建用的环境变量；维护脚本 |
 | [发布](https://github.com/houyhlouis/LLMOJ/wiki/Publishing.zh-CN) | 用 GitHub Desktop 应用更新、发布本 Wiki 和创建版本 |
+| [依赖与工具链](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies.zh-CN) | 受支持的 Node.js、pnpm、库和浏览器版本，暂缓升级的部分，自成一体的前端构建，依赖清单与安全通告检查 |
 
 完整安装（`--role all`）包含网站、存储和本机评测，也可以再接入远程评测机。仅网页安装（`--role web`）不构建本机评测环境：提交由远程评测机评测，已更新的评测机（协议版本 4）也负责 AI 验证标程和生成测试数据（见[分布式评测](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging.zh-CN)）。
 

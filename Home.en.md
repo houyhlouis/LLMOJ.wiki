@@ -14,6 +14,7 @@ LLMOJ is an online judge based on LibreOJ, with AI tools for problem setting. Ne
 | [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS) | Domains, TLS certificates and external reverse proxies |
 | [Docker sources](https://github.com/houyhlouis/LLMOJ/wiki/Docker-Sources) | Docker package sources and registry mirrors |
 | [Operations](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration) | Nginx, MariaDB, Redis, MinIO and systemd after installation; health checks, backups and counts |
+| [Runbook](https://github.com/houyhlouis/LLMOJ/wiki/Runbook) | What to do when doctor warns, a metric crosses its line, or users report a problem |
 | [Capacity](https://github.com/houyhlouis/LLMOJ/wiki/Capacity) | How a small site performed under a measured load, before and after this release |
 
 ## Using LLMOJ
@@ -57,6 +58,7 @@ The member list (`/u`) opens from **View all** in the **Top Users** panel on the
 | [Frontend configuration](https://github.com/houyhlouis/LLMOJ/wiki/Frontend-Configuration) | Building the frontend locally; optional CDN settings |
 | [Environment](https://github.com/houyhlouis/LLMOJ/wiki/Environment) | Environment variables for running, installing and building; maintenance scripts |
 | [Publishing](https://github.com/houyhlouis/LLMOJ/wiki/Publishing) | Applying updates with GitHub Desktop, publishing this wiki, and releases |
+| [Dependencies](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies) | Supported Node.js, pnpm, library and browser versions, what's held back, the self-contained frontend build, the inventory and the advisory check |
 
 A full installation (`--role all`) runs the website, storage and a local judge, and can use remote judge machines too. A website-only installation (`--role web`) builds no local judging environment: remote judges handle submissions, and up-to-date ones (protocol version 4) also run AI validation and test data generation (see [Distributed judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging)).
 
