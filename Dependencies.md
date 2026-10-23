@@ -83,3 +83,4 @@ The **Dependencies** workflow (`.github/workflows/dependencies.yml`) runs both c
 2. pnpm runs a package's install scripts only if `allowBuilds` in `pnpm-workspace.yaml` allows them. A new package with scripts stops the install until you add it there, as `true` (it needs them, such as a native build) or `false`.
 3. Run `pnpm check`, the tests, and `node deploy/dependency-audit.mjs audit`. For the backend's database libraries, check the schema as above.
 4. On a server, the upgrader's plan lists what the change installs: see [Upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade#dependency-changes).
+

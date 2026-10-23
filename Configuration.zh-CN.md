@@ -48,3 +48,4 @@
 - AI 模型、Tavily 或 MCP：[AI](https://github.com/houyhlouis/LLMOJ/wiki/AI.zh-CN)。
 
 请同时备份数据库、文件存储、配置和 AI 密钥：只有源码无法恢复站点。不要把真实的密码或密钥放进 Wiki 或 GitHub。
+

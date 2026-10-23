@@ -117,3 +117,4 @@ sudo bash /opt/LLMOJ/deploy/upgrade.sh --prefix /opt/LLMOJ \
 ## 注册审核数据迁移
 
 从第一个带注册审核的版本升级时，升级器会把待审核和已拒绝的账号转换为独立的申请。它先在数据库副本上演练；如果其中有账号已有内容、权限、自定义资料，或用户名、邮箱冲突，就会停止并等待人工检查。见[注册审核](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval.zh-CN#升级)。不要只替换前端来升级，也不要删除旧的审核表。
+

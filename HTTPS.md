@@ -48,3 +48,4 @@ Judges send their key in the query string of their WebSocket connection. LLMOJ's
 ## Changing the address later
 
 The database, Redis, MinIO, the backend and its metrics stay reachable only from the server itself. Changing the public address, port or listening address of an existing installation means changing several settings together: back up the private configuration, then update the backend's public URL, the storage download address, Nginx and any local download override at the same time, check the configuration and restart. The installer won't reinstall over an existing installation with different options.
+

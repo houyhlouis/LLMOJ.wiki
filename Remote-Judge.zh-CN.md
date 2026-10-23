@@ -152,3 +152,4 @@ sudo journalctl -u libreoj-judge.service -n 50 --no-pager
 3. 用与[第 4 步](#4-保存密钥并生成配置)相同的变量再次运行 `configure-judge.py`。它保留已有配置，并在评测机账户不存在时创建它。沙箱启动器之前的版本整个评测机以 root 运行，没有该账户。
 4. 按[第 5 步](#5-安装服务并检查沙箱)设置文件可读并检查沙箱（`chmod`，然后沙箱检查），再运行 `sudo bash /opt/LLMOJ/deploy/sandbox/self-test.sh`。
 5. 用 `sudo systemctl start libreoj-judge.target` 启动它，并在 **评测机状态** 页面点击 **恢复**。
+

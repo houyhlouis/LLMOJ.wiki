@@ -108,3 +108,4 @@ The installer avoids this by running the database programs as `mysql` from the s
 An existing database is checked and kept: if it's incomplete or damaged, the installer stops rather than deleting it, overwriting it or giving it new passwords. Failed attempts keep their staging data and logs. Read the log the installer names, fix the cause and run the installer again with the same options. Don't delete the database, keys or installation state; back up an incomplete database before repairing or restoring it.
 
 This tool is part of installation; don't run it against a working site.
+

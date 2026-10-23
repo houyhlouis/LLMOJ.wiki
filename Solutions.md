@@ -13,3 +13,4 @@ The author, or a user who can moderate discussions site-wide, can change an exis
 Solutions written by AI are saved as solutions directly. When upgrading, older AI-written posts become solutions only when the AI job's record names both the post and its problem; everything else stays an ordinary discussion for its author or a moderator to classify. Running the migration again never creates copies.
 
 Installations from before solutions existed need the `discussion.type` column and its index; see [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade).
+

@@ -40,3 +40,4 @@ When it finishes, the generated programs appear in the configuration and you cli
 These limits are LLMOJ settings, not the rules of any particular NOI event. Passing Self Eval doesn't guarantee full marks in official judging.
 
 Changing the problem's judge settings or the saved programs invalidates a prepared set. Once contestants have used a set in a contest, it can't be replaced there, so that everyone is tested on the same data. Sets can't be configured or prepared after the contest starts.
+

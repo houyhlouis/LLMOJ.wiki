@@ -106,3 +106,4 @@ Model and search keys stay on the site: a judge only gets the programs and data 
 - **Hacks or Self Eval runs keep waiting:** check that an online judge that isn't drained runs the current version (not **Legacy**) and lists them under **Capacity**.
 - **A judge gets no tasks:** check whether it's drained, and resume it.
 - **A submission fails with "doesn't match its recorded content":** the stored file changed after it was accepted (in object storage, or by a second upload with the same upload form). Upload the file again and rejudge. If it happens for many files, check the object storage's disk.
+

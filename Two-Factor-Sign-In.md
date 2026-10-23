@@ -28,6 +28,8 @@ After the password, the login page asks for the second step. A passkey is offere
 
 Resetting a forgotten password by email changes the password but still asks for the second step before signing in.
 
+Changing or resetting a password, or a user manager turning two-factor sign-in off, ends any sign-in still waiting for its second step: someone who had the old password can't finish one, even with the second factor.
+
 ## Confirming sensitive changes
 
 Some changes need the password to have been entered in this browser session within the last 10 minutes. Otherwise a **Confirm it's you** dialog asks for it (and, with two-factor sign-in on, for the second step), then makes the change. This applies to every account, with or without two-factor sign-in:
@@ -53,3 +55,4 @@ A site administrator, or a user with the **Manage user** privilege (who can't do
 - Authenticator secrets are encrypted with `two-factor.key`, created in the backend's private key directory (`HYHOJ_AI_STATE_DIR`, normally `/opt/LLMOJ/data/ai`) next to the AI `master.key`. `backup.sh` includes this directory. **Restoring a database backup requires the matching `two-factor.key`**: without it, authenticator codes stop working for enrolled users (the backend never silently creates a replacement key). Their passkeys and recovery codes keep working, or an administrator can turn two-factor sign-in off for them.
 - The upgrader creates the `user_two_factor` and `user_passkey` tables. It refuses to roll back to a release without two-factor sign-in while any account has it on, because that release would sign those accounts in with the password alone. Turn it off for those accounts first, or repair the new release.
 - Passkeys verify the site address the browser reports. Behind a reverse proxy, the public address must be HTTPS; see [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS).
+

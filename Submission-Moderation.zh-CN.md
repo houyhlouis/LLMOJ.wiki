@@ -23,3 +23,4 @@ Fake 提交永远不算通过，成绩分布图也不包含它。
 标记和恢复都会写入审计日志。私人团队的提交仍需要团队访问权限；能查看排行榜并不代表能查看他人的代码。
 
 从没有此功能的旧版本升级时，会在 `submission.status` 的取值末尾依次加入 `Fake` 和 `Hacked`，原有取值及顺序保持不变（已经包含 `Fake` 的版本同样可以升级）。升级器会检查这一点，详见[功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN)。
+

@@ -80,3 +80,4 @@ After this migration, don't go back to code that predates applications. If the u
 
 - **No Registration reviews in the menu:** check that the account is an administrator or has the review permission, and refresh the page. If the old page still appears, check that both the frontend and the backend were upgraded.
 - **The backend reports a missing table:** read the upgrade log for the database migration. Don't work round it by turning off AppArmor, loosening directory permissions or deleting the old database.
+

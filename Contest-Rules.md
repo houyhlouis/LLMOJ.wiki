@@ -56,3 +56,4 @@ Neither gives bonus points or changes how scores are calculated, and Self Eval n
 ## Sources
 
 The original scoring rules follow the [Luogu contest manual](https://help.luogu.com.cn/manual/luogu/contest). Strict IOI's per-subtask scoring and hidden scoreboard follow [Hydro's contest implementation](https://github.com/hydro-dev/Hydro/blob/master/packages/hydrooj/src/model/contest.ts).
+

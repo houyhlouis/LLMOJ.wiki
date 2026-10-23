@@ -63,3 +63,4 @@ The member list (`/u`) opens from **View all** in the **Top Users** panel on the
 A full installation (`--role all`) runs the website, storage and a local judge, and can use remote judge machines too. A website-only installation (`--role web`) builds no local judging environment: remote judges handle submissions, and up-to-date ones (protocol version 4) also run AI validation and test data generation (see [Distributed judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging)).
 
 LLMOJ is tested on Ubuntu 24.04 amd64. Its own code is under the MIT license; upstream components keep their licenses.
+

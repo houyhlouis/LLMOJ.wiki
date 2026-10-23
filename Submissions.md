@@ -62,3 +62,4 @@ Before judging, a judge checks each test data file and each submitted answer fil
 ### What judged a result
 
 Users who can rejudge a submission also see what judged its result: the judge machine, its **judge program** (a digest of the judge's source files) and its **sandbox image** (which identifies its compilers and interpreters). Click it for the Node.js version, system and CPU. **Earlier results** show the same for each replaced result. Results from before this was introduced, and from judges older than protocol version 3, show **not recorded**.
+

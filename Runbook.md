@@ -99,3 +99,4 @@ Doctor only reads. Each section below names doctor's message, what it means, and
 ## Upgrades
 
 **"The upgrade … stopped halfway"**: see [If the upgrade fails](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade#if-the-upgrade-fails): fix the cause and run the upgrader again with the same options, or [roll back](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade#rolling-back).
+

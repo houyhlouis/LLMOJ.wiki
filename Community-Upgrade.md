@@ -92,3 +92,4 @@ Rolling back to code without one of these features is refused while data that de
 - files larger than 2 GiB, which don't fit the older file size columns.
 
 Repair the new version instead. Old database backups are never loaded over current data, and the setting that stops the backend changing the database stays in place.
+

@@ -49,3 +49,4 @@ Hacks are off by default in contests. Contest managers can turn them on and set 
 The permissions are **View hack records**, **Create hacks**, and **Manage all hacks, references, and validators**. Team resources still need team membership and access.
 
 [Self Eval](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation) is a separate pretest feature of NOI / OI contests. For database and judge compatibility when upgrading, see [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade).
+

@@ -13,3 +13,4 @@
 AI 撰写的题解直接保存为题解。升级时，只有 AI 任务记录中同时写明了帖子和题目的旧帖子才会被标为题解，其他帖子仍是普通讨论，由作者或管理员自行分类。重复执行迁移不会产生副本。
 
 在没有题解功能的旧版本上升级，需要新增 `discussion.type` 字段及其索引，详见[功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN)。
+

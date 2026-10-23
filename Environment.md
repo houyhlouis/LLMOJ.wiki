@@ -99,3 +99,4 @@ Variables used only by tests are listed in the [development guide](https://githu
 | `deploy/prepare-github.py` | Create a source archive (`--archive PATH`) from the files Git tracks; it never replaces an existing archive |
 
 Sources: [configure-local.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-local.py), [configure-judge.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-judge.py), [install.sh](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/install.sh), [main.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/main.ts), [migration-config.schema.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/migration/migration-config.schema.ts), [judge config.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/config.ts).
+

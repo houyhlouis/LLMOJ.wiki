@@ -270,3 +270,4 @@ sudo bash /opt/LLMOJ/deploy/resize-judge.sh --prefix /opt/LLMOJ --rollback /path
 This restores the judge's configuration, services and their previous state. It doesn't touch problems or the database, and doesn't undo submissions judged in the meantime. Check the judge again afterwards.
 
 See also: [Remote judges](https://github.com/houyhlouis/LLMOJ/wiki/Remote-Judge) · [Distributed judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging). Sources: [config.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/config.ts), [configure-judge.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-judge.py), [executionCapacity.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/executionCapacity.ts), [taskQueue.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/taskQueue.ts), [aiRunner.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiRunner.ts).
+

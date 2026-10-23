@@ -117,3 +117,4 @@ The upgrader refuses to roll back to a version that can't handle data you now ha
 ## Registration approval migration
 
 When upgrading from the first release with registration approval, the upgrader moves pending and rejected accounts into separate applications. It rehearses this on the database copy first and stops for manual review if any of these accounts has content, permissions, a custom profile or a conflicting username or email. See [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval#upgrading). Don't upgrade by replacing only the frontend, and don't delete the old review tables.
+

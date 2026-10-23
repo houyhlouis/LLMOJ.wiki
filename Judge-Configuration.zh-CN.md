@@ -270,3 +270,4 @@ sudo bash /opt/LLMOJ/deploy/resize-judge.zh-CN.sh --prefix /opt/LLMOJ --rollback
 这会恢复评测机的配置、服务及其之前的状态。它不会改动题目或数据库，也不会撤销期间已评测的提交。之后请再次检查评测机。
 
 另见：[远程评测机](https://github.com/houyhlouis/LLMOJ/wiki/Remote-Judge.zh-CN) · [分布式评测](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging.zh-CN)。来源：[config.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/config.ts)、[configure-judge.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-judge.py)、[executionCapacity.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/executionCapacity.ts)、[taskQueue.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/taskQueue.ts)、[aiRunner.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiRunner.ts)。
+
