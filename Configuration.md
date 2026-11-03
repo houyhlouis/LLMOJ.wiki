@@ -48,4 +48,3 @@ The installer's options are for the first installation only. Running the install
 - AI models, Tavily or MCP: [AI](https://github.com/houyhlouis/LLMOJ/wiki/AI).
 
 Back up the database, file storage, configuration and AI keys together: the source code alone can't restore a site. Never put real passwords or keys in the wiki or on GitHub.
-

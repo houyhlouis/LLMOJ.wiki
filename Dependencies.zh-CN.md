@@ -17,7 +17,7 @@ LLMOJ 固定其工具链，并在 `pnpm-lock.yaml` 中锁定所用的全部软�
 | 评测机 | node-addon-api 8 与 cmake-js 8 | 原生模块针对已安装的 Node.js 构建，无需下载。 |
 | 前端 | React 18.3、MobX 6、Vite 8、Monaco Editor 0.57、MathJax 3、Fomantic UI 2.8、Chart.js 4 | 构建结果自成一体：见[前端构建](#前端构建)。 |
 | 浏览器 | Chrome 与 Edge 111、Firefox 114、Safari 16.4（macOS 与 iOS）及更高版本 | 见[受支持的浏览器](#受支持的浏览器)。 |
-| 服务器 | amd64 上的 Ubuntu 26.04 | 见[安装](https://github.com/houyhlouis/LLMOJ/wiki/Installation.zh-CN)。 |
+| 服务器 | amd64 或 arm64 上的 Ubuntu 26.04 | 见[安装](https://github.com/houyhlouis/LLMOJ/wiki/Installation.zh-CN)和 [ARM64 服务器](https://github.com/houyhlouis/LLMOJ/wiki/ARM64.zh-CN)。 |
 
 ## 尚未升级的部分
 
@@ -83,4 +83,3 @@ node deploy/dependency-audit.mjs audit
 2. 只有 `pnpm-workspace.yaml` 的 `allowBuilds` 允许时，pnpm 才会运行软件包的安装脚本。带脚本的新软件包会使安装停止，直到你在那里添加它：需要脚本（例如原生构建）时设为 `true`，否则设为 `false`。
 3. 运行 `pnpm check`、各项测试以及 `node deploy/dependency-audit.mjs audit`。更换后端的数据库相关库时，按上文检查数据库结构。
 4. 在服务器上，升级程序的计划会列出更改将安装的内容：见[升级](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN#依赖变更)。
-

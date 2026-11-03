@@ -305,4 +305,3 @@ sudo bash /opt/LLMOJ/deploy/doctor.zh-CN.sh
 请登录、上传并下载一个小文件，并评测一个提交。备份时的会话仍然有效；要让所有人退出登录，请在启动前在 `config/backend.yaml` 中设置新的随机 `security.sessionSecret`（例如用 `openssl rand -hex 32` 生成）。如果新机器的 CPU 不同，请用[扩缩容命令](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN)让评测适应它。确认网站正常后，请自行删除 `config.before-restore` 和 `data.before-restore`。
 
 来源：[configure-local.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-local.py)、[nginx.conf.example](https://github.com/houyhlouis/LLMOJ/blob/main/config/nginx.conf.example)、[configure-judge.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-judge.py)、[backup.sh](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/backup.sh)、[doctor.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/doctor.py)、[verify-backup.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/verify-backup.py)。
-

@@ -164,13 +164,40 @@ Tavily 以 `advanced` 搜索请求最多五条结果。MCP 服务器通过 Strea
 
 交互题和通信题保留其协议模拟和检查，但无法使用这种独立测试，并会收到 `TESTDATA_QUALITY_PROTOCOL_UNSUPPORTED` 警告。无论通过多少测试，都不能证明所有错误或过慢的程序都会失败，也不能证明参考解法正确。这些检查需要更多的模型调用、费用和时间；见 [AI 环境](https://github.com/houyhlouis/LLMOJ/wiki/AI-Environment.zh-CN)。
 
+## 计分与评测设置
+
+生成测试数据只替换题目的测试点，不改变评测方式。
+
+- **计分。** 如果题目的评测设置中有自己的子任务，任务会保留它们：每个子任务的分值、计分方式（测试点得分求和、取最低测试点得分即捆绑、或测试点得分相乘）、所依赖的子任务，以及样例未通过的提交是否不得分。新测试点按这些分值分配。如果题面的子任务与题目的不一致（数量、顺序或分值不同），或某个子任务有自己的时间或内存限制，或测试点有自己的分值或限制（这些属于将被替换的测试点），任务会在规划后、编写任何程序之前停下，并列出 **题目现有的设置** 与 **确认后发布的设置** 及其原因。**确认新的计分设置并继续** 只发布这一处改动，确认会记入审计日志；如果之后题目或规划有变，会再次请你确认。若要保留题目的计分设置，请先在评测设置中修改子任务，再选择 **重试（已修改子任务）**。没有自己子任务的题目使用题面的子任务，每个子任务的得分为其测试点得分之和。
+- **SPJ、交互程序与通信管理程序。** 题目已有的程序保留其编译选项（编译器、C++ 标准、优化级别、架构）和时间、内存限制，任务正是按这些设置检验数据。任务自己编写的程序会带着明确的限制发布：至少 5 秒和 256 MiB（题目的限制更大时取题目的），也就是检验时所用的限制。检验 SPJ 时给它的时间或内存绝不会多于评测提交时给它的。任务无法按其检验的设置（时限超过 60 秒或内存超过 4096 MiB）会让任务在开始前停止。
+- **隔离。** 任务的每个程序（数据生成器、标程、输入校验器、SPJ、暴力解、另一种正解和对抗程序）运行时只能看到它自己编译出的程序，看不到其他程序：对抗程序无法靠运行标程通过。
+- **任务中的显示。** 完成的任务会说明保留、设置还是替换了计分设置，以及 SPJ、交互程序或通信管理程序的编译选项与限制。`data.yaml` 记录计分决定及其 SHA-256 摘要（`scoring`），以及每个程序的设置（`executionProfiles`）。
+
+AI 测试数据的程序只在协议版本 7 或更新的评测机上运行；见[分布式评测](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging.zh-CN#ai)。
+
 ## 上传、取消与失败
 
 - 文件上传成功后才会创建任务。**取消上传** 可以停止准备或上传，离开页面也会取消它们。服务器接受任务之后，关闭页面不会停止任务：请在 **我的 AI 任务** 中取消。如果启动任务超时，请先在 **我的 AI 任务** 中查看，再决定是否重新导入。
 - 取消无法撤销服务商已经收取的费用，也无法撤销任务已经发布的内容。
-- 如果生成的 `make.cpp` 无法编译，模型有一次修复的机会。上传的 checker、交互器、manager 和 grader 永远不会被改写。第二次失败、样例失败或数据检查失败都会使任务失败。
+- 如果生成的 `make.cpp` 无法编译，模型有一次修复的机会，并会收到编译器自己的报错（最多 8000 个字符）。上传的 checker、交互器、manager 和 grader 永远不会被改写，并保留各自的编译选项和限制。第二次失败、样例失败或数据检查失败都会使任务失败。
 - 题解在发布前会检查其中关于出处和计分的说法；这不能代替你自己审阅其中的算法。
 - 如果浏览器无法读取文件（例如以 Snap 安装的 Firefox 读取 root 拥有的文件），请把文件复制到桌面用户拥有的文件夹。不要关闭浏览器的沙箱。
+
+## 失败详情
+
+AI 任务运行程序失败时，会在删除这次运行的工作文件之前，保存失败的内容和涉及的原始数据。在 **我的 AI 任务**（以及题目的 **AI** 面板）中任务下方的 **失败详情** 按时间倒序列出它们：
+
+- **失败类型**：编译失败、输入被校验器拒绝、输出不一致、运行时错误、超时或超内存、输出过多、SPJ（评测器）失败或接受了格式错误的输出、对抗程序无效、错误或低效算法未被拦截、超出执行时间预算，或评测环境故障（而非程序本身的问题）。**使本次运行失败的原因** 标出使任务最近一次运行失败的那一条。
+- **哪个程序、哪个用例**：例如 std.cpp 在 *differential case 7、子任务 2*，或另一种正解在某个正式测试点。用例编号不是随机种子：生成器每次都使用新的随机数，只有保存下来的输入才能复现失败。
+- **运行情况**：结果、退出码，以及时间和内存与限制的对比。
+- **对照对象**：官方样例的输出、暴力解的输出（同样由 AI 编写，因此不一致并不能证明标程错误），或标程的输出。使用内置比较方式时，还会显示两个输出第一处不同的位置。
+- **证据**：输入、程序输出、对照输出和诊断信息（编译器报错、SPJ 或程序的错误输出），每一项都标明大小，以及它属于公开样例、隐藏测试数据还是仅出题人可见的内容。预览显示开头部分（诊断信息去掉编译器的终端颜色）；**显示更多** 每次读取 64 KiB，**下载** 通过有效期 2 分钟的链接获取逐字节一致的完整文件（下载会记录在审计日志中）。
+- **未被拦截的对抗程序** 会说明额外的反例搜索是用完了尝试次数，还是因为没有可替换的测试点而无法进行。它在对拍中失败过的小规模输入会作为相关的小规模反例显示：这不是导出的测试数据，因此不算拦截了该程序。
+- **题解中的代码** 未通过样例检查时也会保存并加以标注；任务改用 AI 独立生成的标程继续。
+
+只有任务的所有者可以查看，并且仅在其仍有权运行该任务时：需要 AI 和测试数据权限，以及修改该题目的权限。证据保留 **14 天**；摘要在不含数据的情况下保留 90 天。每项证据最多保存 16 MiB（更大的只保存开头，并会注明），每次失败的运行最多 64 MiB；每个任务最多 256 MiB 和 64 条失败记录，整个站点最多 2 GiB。证据未能保存时（超出上述限制、存储故障，或评测机的协议版本低于 6），失败记录会说明原因，而不显示数据。
+
+证据与站点的文件存放在一起，是 `temporary/ai-evidence/` 下的临时对象，过期后由后端删除；失败记录保存在 `ai_observation` 表中。在 `web` 站点上，评测机会先上传失败运行的证据，再报告失败；后端重启期间报告的失败，会在任务再次运行时或由每 10 分钟一次的清理记录下来。
 
 ## AI 在哪里运行，密钥保存在哪里
 
@@ -184,9 +211,8 @@ AI 配置保存在 `ai_configuration` 表中，每份都用站点主密钥以 AE
 
 AI 撰写的题解显示在题目的 **题解** 标签和作者的 **我的讨论** 中；见[题解](https://github.com/houyhlouis/LLMOJ/wiki/Solutions.zh-CN)。
 
-为传统题发布正式数据时，还会保存生成这些数据的 make.cpp、std.cpp 和输入校验器，供之后开启[自测](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation.zh-CN)的 NOI / OI 比赛使用。在 **配置 Self Eval** 中，**AI 生成正式数据与 Self Eval 程序** 会运行测试数据操作，并使用该管理员自己的 AI 配置和权限。
+为传统题发布正式数据时，还会保存生成这些数据的 make.cpp、std.cpp 和输入校验器，供之后开启[自测](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation.zh-CN)的 NOI / OI 比赛使用。在 **配置 Self Eval** 中，**AI 生成正式数据与 Self Eval 程序** 会运行测试数据操作，并使用该管理员自己的 AI 配置和权限。自测会以任务检验这些程序时的时间和内存限制运行该数据生成器和输入校验器。
 
 ## 来源
 
-[ai.dto.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.dto.ts)、[ai.types.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.types.ts)、[ai-provider.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-provider.ts)、[ai-admission.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-admission.service.ts)、[ai-responses.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-responses.ts)、[ai.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.service.ts)、[ai-workflow.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-workflow.service.ts)、[ai-job-coordinator.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-job-coordinator.service.ts)、[ai-artifact-publisher.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-artifact-publisher.service.ts)、[ai-crypto.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-crypto.ts)、[ai-testdata-quality.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-testdata-quality.ts)、[aiQuality.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiQuality.ts)、[aiRunner.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiRunner.ts)。
-
+[ai.dto.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.dto.ts)、[ai.types.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.types.ts)、[ai-provider.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-provider.ts)、[ai-admission.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-admission.service.ts)、[ai-responses.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-responses.ts)、[ai.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai.service.ts)、[ai-workflow.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-workflow.service.ts)、[ai-job-coordinator.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-job-coordinator.service.ts)、[ai-artifact-publisher.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-artifact-publisher.service.ts)、[ai-crypto.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-crypto.ts)、[ai-testdata-quality.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-testdata-quality.ts)、[aiQuality.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiQuality.ts)、[aiRunner.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiRunner.ts)、[aiEvidence.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/aiEvidence.ts)、[ai-evidence.service.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/ai/ai-evidence.service.ts)、[ai-observation.ts](https://github.com/houyhlouis/LLMOJ/blob/main/packages/judge-protocol/src/ai-observation.ts)。

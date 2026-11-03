@@ -52,4 +52,3 @@ sudo env BUILDX_BUILDER=default bash deploy/sandbox/build.sh build
 ```
 
 Keep the backup of `daemon.json` in case you want to undo the change. The helper never prints the contents of the server's configuration.
-

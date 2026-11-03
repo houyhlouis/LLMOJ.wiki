@@ -11,12 +11,15 @@
 - 由安装器安装、模式为 `all` 或 `web`、使用默认服务布局以及本机 MariaDB、Redis 和 MinIO 的站点。
 - 网站代码、评测机和沙箱的修改。在 `all` 安装中，有改动的沙箱或评测机会在切换前重新构建并测试（见[评测机自检](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN#沙箱系统调用过滤器与自检)）。
 - 依赖和锁文件的修改：见[依赖变更](#依赖变更)。
+- 沙箱镜像配方的修改，只要已安装镜像（本服务器架构）的配方保持不变，例如另一种架构的配方（见 [ARM64 服务器](https://github.com/houyhlouis/LLMOJ/wiki/ARM64.zh-CN#升级)）。安装计划在 `rootfsRecipe` 下列出。
 - LLMOJ 自身功能带来的数据库修改，每一项都会与预期的确切形式核对。完整列表见[功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN)。
 
 以下情况会被拒绝：
 - 用 Git 管理的安装、自定义布局、自定义数据库连接、后端或评测机的 `EnvironmentFile` 覆盖，或自定义的 AI 目录；
 - 无法识别的数据库差异，以及 Node.js、pnpm 版本（24.21.0 和 11.13.1，见[依赖与工具链](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies.zh-CN)）的变化；
-- 删除或修改评测协议或数据库已在使用的取值（只能在末尾追加新取值）。
+- 删除或修改评测协议或数据库已在使用的取值（只能在末尾追加新取值）；
+- 修改已安装沙箱镜像的配方（升级沿用该镜像）；
+- 在无法确认源码就是当初安装内容的站点上修改评测协议和任务文件：安装器会记录它安装的源码树，每次完成的升级也会记录它部署的源码树。在有这项记录之前（支持 arm64 之前）安装且从未升级过的站点两者都没有：请先升级一次到当前运行的版本（`--ref` 指定该提交），再升级到新版本。
 
 这些情况需要单独计划迁移。不要通过删除数据或重新安装来绕过拒绝。
 
@@ -50,7 +53,30 @@ sudo bash /tmp/llmoj-upgrade.zh-CN.sh --prefix /opt/LLMOJ --plan
 3. 备份配置、AI 主密钥和数据库，把备份导入临时数据库，并在其中测试所有结构和数据修改；
 4. 停止 Nginx、评测机和后端，重新备份数据库并再次检查；
 5. 切换到新文件并执行数据库修改；
-6. 等待新后端[就绪](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#存活与就绪检查)（能连接数据库、Redis 和对象存储）并检查本机评测机，然后启动之前在运行的服务，最后启动 Nginx。
+6. 等待新后端[就绪](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#存活与就绪检查)（能连接数据库、Redis 和对象存储，最多等待三分钟）并检查本机评测机，然后启动之前在运行的服务，最后启动 Nginx。
+
+## 查看升级进度
+
+输入 `UPGRADE` 后，升级器会在 17 个步骤各自开始和完成时显示出来，并给出用时；这次升级不需要的步骤显示为 **不需要**。在终端中，正在进行的步骤会实时计时。没有终端时（例如在脚本中使用 `--apply --drained`，或把输出写入文件），耗时较长的步骤每分钟提示一次仍在进行。第 9 步之前网站照常运行，升级器会提示网站何时暂停访问、何时恢复。例如：
+
+```text
+[ 6/17] 构建后端：完成（1 分 52 秒）
+[ 7/17] 构建网站前端 … 1 分 10 秒
+```
+
+在另一个终端查看升级进度，或查看最近一次升级的结果：
+
+```bash
+sudo bash /tmp/llmoj-upgrade.zh-CN.sh --prefix /opt/LLMOJ --status
+```
+
+安装此版本后，`sudo bash /opt/LLMOJ/deploy/upgrade.sh --prefix /opt/LLMOJ --status` 作用相同。它只读取：正在进行的步骤和已用时间、网站是否正常访问、每个步骤的状态和用时，以及日志位置。对于中途停止的升级，它会说明是否有改动以及接下来该怎么做。[doctor](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration.zh-CN#运行-doctor) 也会显示正在进行的步骤。
+
+每次升级都会在其备份目录中记录进度：`progress.log` 列出各步骤及其 UTC 时间，`build.log` 是构建和测试的输出。
+
+如果连接断开，升级会继续进行：输入 `UPGRADE` 后，终端断开不会中止升级。重新连接后使用 `--status` 查看。**Ctrl+C** 仍会中止升级：网站暂停访问之前不会有任何改动，之后会恢复上一个版本。
+
+如果之前有一次升级在网站暂停访问期间中途停止且尚未回滚，升级器不会开始，并会给出需要先运行的 `--rollback` 命令。
 
 评测机以账户 `libreoj-judge` 运行，只有其[沙箱启动器](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration.zh-CN#评测机账户与沙箱启动器)以 root 运行。在 `all` 安装上，如果该账户还不存在，升级器会在评测机自检之前创建它。升级计划中显示为 `judgeAccount`。同名账户如果可以登录，升级器会拒绝。回滚会保留该账户；旧版评测机以 root 运行，不使用它。
 
@@ -93,7 +119,7 @@ sudo bash /path/to/LLMOJ/deploy/upgrade.sh \
 
 ## 升级失败时
 
-- 如果构建或在数据库副本上的测试失败，站点继续运行旧版本。
+- 如果构建或在数据库副本上的测试失败，站点继续运行旧版本。升级器会指出失败的步骤；构建的输出在备份目录的 `build.log` 中。
 - 如果切换失败，升级器会尝试恢复旧文件和服务。如果恢复也失败，站点保持停止，升级器会告诉你备份的位置。出现错误信息后，不要以为站点一切正常。
 
 解决原因后，用相同的参数再次运行升级器。已经完成的数据库修改不会重复执行。不要为了重试而删除配置、密钥或数据库。
@@ -117,4 +143,3 @@ sudo bash /opt/LLMOJ/deploy/upgrade.sh --prefix /opt/LLMOJ \
 ## 注册审核数据迁移
 
 从第一个带注册审核的版本升级时，升级器会把待审核和已拒绝的账号转换为独立的申请。它先在数据库副本上演练；如果其中有账号已有内容、权限、自定义资料，或用户名、邮箱冲突，就会停止并等待人工检查。见[注册审核](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval.zh-CN#升级)。不要只替换前端来升级，也不要删除旧的审核表。
-

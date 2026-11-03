@@ -254,6 +254,7 @@ The section must be present. `vendor.ip2region` is **optional**: leave it out to
 ## What isn't in this file
 
 - The registration mode saved in **Site management**, which overrides `preference.security.registrationMode` at once, without a restart.
+- How long removed test data stays, set in **Site management** under **Removed test data**; see [Submissions](https://github.com/houyhlouis/LLMOJ/wiki/Submissions#how-long-removed-test-data-stays).
 - Permissions and access rules for users, groups, problems and discussions, including `ManageRegistrationReviews` and the AI permissions (`ManageAiConfiguration`, `UseAi`, `GenerateTestdata`, `ImportProblem`). They're stored in the database, apply without a restart, and are set on the **Permissions** page; see [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval) and [AI](https://github.com/houyhlouis/LLMOJ/wiki/AI).
 - Each user's AI provider keys; see [AI](https://github.com/houyhlouis/LLMOJ/wiki/AI).
 - Judging capacity; see [Judge configuration](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration).
@@ -268,4 +269,3 @@ There are no settings for turning registration on or off other than the registra
 4. Check that you can sign in, that the change works, and that the log shows no errors. A file that passes the backend's checks doesn't prove that mail, Telegram, the database or storage can be reached.
 
 Sources: [config.schema.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/config/config.schema.ts), [config-relation.decorator.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/config/config-relation.decorator.ts), [backend.yaml.example](https://github.com/houyhlouis/LLMOJ/blob/main/config/backend.yaml.example), [configure-local.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-local.py).
-

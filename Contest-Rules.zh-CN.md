@@ -56,4 +56,3 @@
 ## 参考
 
 原有的计分方式参考[洛谷比赛说明](https://help.luogu.com.cn/manual/luogu/contest)；严格 IOI 的子任务计分和隐藏排行榜参考 [Hydro 的比赛实现](https://github.com/hydro-dev/Hydro/blob/master/packages/hydrooj/src/model/contest.ts)。
-

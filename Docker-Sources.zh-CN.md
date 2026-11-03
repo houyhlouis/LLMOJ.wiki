@@ -52,4 +52,3 @@ sudo env BUILDX_BUILDER=default bash deploy/sandbox/build.sh build
 ```
 
 请保留 `daemon.json` 的备份，以便需要时撤销修改。辅助脚本不会输出服务器配置的内容。
-

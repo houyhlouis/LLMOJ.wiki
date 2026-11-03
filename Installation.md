@@ -4,7 +4,7 @@
 
 ## Requirements
 
-- **Operating system:** Ubuntu 24.04 or 26.04, amd64, on an ordinary virtual machine or physical server. Restricted Docker or LXC containers aren't supported.
+- **Operating system:** Ubuntu 24.04 or 26.04, amd64 or arm64 (see [ARM64 servers](https://github.com/houyhlouis/LLMOJ/wiki/ARM64)), on an ordinary virtual machine or physical server. Restricted Docker or LXC containers aren't supported.
 - **System features:** systemd 254 or later, and cgroup v2 with the cpu, memory and pids controllers.
 - **Judging on the same server:** at least 2 CPUs and 256 MiB of memory available to LLMOJ. 8 GiB of memory makes the first build more comfortable.
 - **Disk space:** 30 GiB free for a full installation, 10 GiB for a web-only one.
@@ -108,4 +108,3 @@ The installer avoids this by running the database programs as `mysql` from the s
 An existing database is checked and kept: if it's incomplete or damaged, the installer stops rather than deleting it, overwriting it or giving it new passwords. Failed attempts keep their staging data and logs. Read the log the installer names, fix the cause and run the installer again with the same options. Don't delete the database, keys or installation state; back up an incomplete database before repairing or restoring it.
 
 This tool is part of installation; don't run it against a working site.
-

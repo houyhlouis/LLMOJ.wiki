@@ -48,4 +48,3 @@ You can pinch to zoom on every page. On phones, text fields use 16-pixel text, s
 - **Contrast:** some of Semantic UI's colors are a little under the 4.5:1 contrast that WCAG asks of small text. These include links, blue buttons and status colors.
 - **Dropdowns:** screen readers announce them as list boxes, because of Semantic UI's markup.
 - **Headings:** some list pages have no top-level heading. Their title is in the browser tab and is read out when the page opens.
-

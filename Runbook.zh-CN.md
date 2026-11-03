@@ -99,4 +99,3 @@ doctor 只读取。下面每节列出 doctor 的提示、含义以及处理方�
 ## 升级
 
 **“升级……中途停止”**：见[升级失败时](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN#升级失败时)：修正原因后用相同的选项再次运行升级器，或[回滚](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade.zh-CN#回滚)。
-

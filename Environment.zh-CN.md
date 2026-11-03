@@ -99,4 +99,3 @@ AI 相关变量 `HYHOJ_AI_STATE_DIR`、`HYHOJ_AI_GENERATED_DIR`、`HYHOJ_AI_SAMP
 | `deploy/prepare-github.py` | 用 Git 跟踪的文件生成源码压缩包（`--archive PATH`）；不会覆盖已有的压缩包 |
 
 来源：[configure-local.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-local.py)、[configure-judge.py](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/configure-judge.py)、[install.sh](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/install.sh)、[main.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/main.ts)、[migration-config.schema.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/backend/src/migration/migration-config.schema.ts)、[评测机 config.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/judge/src/config.ts)。
-

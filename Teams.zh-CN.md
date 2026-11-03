@@ -76,4 +76,3 @@
 每次下载都会检查成员身份。已经发出的下载链接在成员退出后最多还能使用 60 秒，但退出后不能再获取新链接。
 
 在团队功能出现之前安装的服务器，需要按[功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN)中的说明修改数据库。
-

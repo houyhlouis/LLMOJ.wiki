@@ -23,4 +23,3 @@ A successful [Hack](https://github.com/houyhlouis/LLMOJ/wiki/Hacks) similarly ma
 Marking and restoring are recorded in the audit log. Submissions in private teams still need team access, and being able to see a scoreboard doesn't let anyone see other users' code.
 
 Installations upgrading from before this feature add `Fake` and then `Hacked` to the end of the `submission.status` values, keeping the existing values in order (a version that already has `Fake` is accepted too). The upgrader checks this; see [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade).
-

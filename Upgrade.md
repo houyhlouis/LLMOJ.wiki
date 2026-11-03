@@ -11,12 +11,15 @@ It tests every database change on a copy of your database before touching the re
 - Installations made by the installer, with the `all` or `web` role, using the default service layout and the local MariaDB, Redis and MinIO.
 - Changes to the site's code, the judge and the sandbox. On an `all` installation, a changed sandbox or judge is rebuilt and tested before switching over (see [the judge self-test](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration#sandbox-syscall-filter-and-self-test)).
 - Changes to dependencies and the lockfile: see [Dependency changes](#dependency-changes).
+- Changes to the sandbox image recipes that leave the recipe of the installed image (the server's architecture) as it is, such as the other architecture's (see [ARM64 servers](https://github.com/houyhlouis/LLMOJ/wiki/ARM64#upgrades)). The plan lists them under `rootfsRecipe`.
 - The database changes made by LLMOJ's own features, each checked against its exact expected form. See [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade) for the list.
 
 It refuses:
 - installations managed with Git, custom layouts, custom database connections, `EnvironmentFile` overrides of the backend or judge, or custom AI directories;
 - database differences it doesn't recognize, and changes to the Node.js and pnpm versions (24.21.0 and 11.13.1; see [Dependencies](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies));
-- removing or changing values the judge protocol or the database already uses (new values may be added at the end).
+- removing or changing values the judge protocol or the database already uses (new values may be added at the end);
+- a change to the recipe of the installed sandbox image, which an upgrade keeps;
+- changes to the judge's protocol and task files on an installation whose source isn't known to be what was installed: the installer records the source tree it installed, and each completed upgrade the one it deployed. An installation made before this record (before arm64 support) that was never upgraded has neither: upgrade it once to the version it already runs (`--ref` with that commit), then to the new one.
 
 These need a separate, planned migration. Don't get round a refusal by deleting data or reinstalling.
 
@@ -50,7 +53,30 @@ The upgrader then:
 3. backs up the configuration, the AI master key and the database, loads the backup into a temporary database, and tests every schema and data change there;
 4. stops Nginx, the judge and the backend, makes a fresh database backup and checks it again;
 5. switches to the new files and applies the database changes;
-6. waits until the new backend is [ready](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#liveness-and-readiness) (it reaches the database, Redis and object storage) and checks the local judge, then starts the services that were running before, Nginx last.
+6. waits up to three minutes until the new backend is [ready](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#liveness-and-readiness) (it reaches the database, Redis and object storage) and checks the local judge, then starts the services that were running before, Nginx last.
+
+## Following an upgrade
+
+After you type `UPGRADE`, the upgrader shows each of its 17 steps as it starts and finishes, with how long it took; a step this upgrade doesn't need shows as **not needed**. In a terminal, the running step counts its time. Without one (`--apply --drained` in a script, or output into a file), a long step says every minute that it's still running. The website keeps running until step 9, and the upgrader says when it goes offline and when it's back. For example:
+
+```text
+[ 6/17] Building the backend: done (1 min 52 s)
+[ 7/17] Building the website … 1 min 10 s
+```
+
+To follow an upgrade from another terminal, or to see how the last one ended:
+
+```bash
+sudo bash /tmp/llmoj-upgrade.sh --prefix /opt/LLMOJ --status
+```
+
+Once this version is installed, `sudo bash /opt/LLMOJ/deploy/upgrade.sh --prefix /opt/LLMOJ --status` does the same. It only reads: the step running and for how long, whether the website is online, each step's state and time, and where the logs are. For an upgrade that stopped without finishing, it says whether anything was changed and what to do. [Doctor](https://github.com/houyhlouis/LLMOJ/wiki/Operations-Configuration#doctor) names the running step too.
+
+Each upgrade records its progress in its backup directory: `progress.log` lists the steps with their UTC times, and `build.log` has the output of the build and its tests.
+
+If your connection drops, the upgrade goes on: once you've typed `UPGRADE`, losing the terminal doesn't stop it. Connect again and use `--status`. **Ctrl+C** still stops it: before the website goes offline nothing is changed, and afterwards the previous version is put back.
+
+The upgrader won't start while an earlier upgrade that stopped halfway, with the website offline, hasn't been rolled back. It shows the `--rollback` command to run first.
 
 The judge runs as the account `libreoj-judge`, and only its [sandbox launcher](https://github.com/houyhlouis/LLMOJ/wiki/Judge-Configuration#the-judges-account-and-its-sandbox-launcher) runs as root. On an `all` installation, the upgrader creates that account before the judge's self-test if it doesn't exist yet. The plan shows it as `judgeAccount`. An account of that name that can log in is refused. A rollback keeps the account; an older judge runs as root and doesn't use it.
 
@@ -93,7 +119,7 @@ Check the `sourceSha256` it reports, then run it again with both `--source` and 
 
 ## If the upgrade fails
 
-- If building or testing on the database copy fails, the site keeps running the old version.
+- If building or testing on the database copy fails, the site keeps running the old version. The upgrader names the step that failed; the build's output is in `build.log` in the backup directory.
 - If switching over fails, the upgrader tries to restore the old files and services. If that also fails, the site stays stopped and the upgrader tells you where its backup is. Never assume the site is fine after an error message.
 
 Fix the cause and run the upgrader again with the same options. Database changes that were already made aren't repeated. Don't delete configuration, keys or the database to retry.
@@ -117,4 +143,3 @@ The upgrader refuses to roll back to a version that can't handle data you now ha
 ## Registration approval migration
 
 When upgrading from the first release with registration approval, the upgrader moves pending and rejected accounts into separate applications. It rehearses this on the database copy first and stops for manual review if any of these accounts has content, permissions, a custom profile or a conflicting username or email. See [Registration approval](https://github.com/houyhlouis/LLMOJ/wiki/Registration-Approval#upgrading). Don't upgrade by replacing only the frontend, and don't delete the old review tables.
-

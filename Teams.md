@@ -76,4 +76,3 @@ Finishing an upload doesn't hold up the rest of the team while a large file is j
 Downloads check membership each time. A download link already issued keeps working for up to 60 seconds after a member leaves, but they can't get a new one.
 
 Installations from before teams existed need the database changes in [Feature upgrades](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade).
-

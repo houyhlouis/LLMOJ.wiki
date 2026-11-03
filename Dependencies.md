@@ -17,7 +17,7 @@ LLMOJ pins its toolchain and locks every package it uses in `pnpm-lock.yaml`. Th
 | Judge | node-addon-api 8 and cmake-js 8 | The native add-ons are built against the installed Node.js, without downloads. |
 | Frontend | React 18.3, MobX 6, Vite 8, Monaco Editor 0.57, MathJax 3, Fomantic UI 2.8, Chart.js 4 | The build is self-contained: see [The frontend build](#the-frontend-build). |
 | Browsers | Chrome and Edge 111, Firefox 114, Safari 16.4 (macOS and iOS), and later | See [Supported browsers](#supported-browsers). |
-| Server | Ubuntu 26.04 on amd64 | See [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation). |
+| Server | Ubuntu 26.04 on amd64 or arm64 | See [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) and [ARM64 servers](https://github.com/houyhlouis/LLMOJ/wiki/ARM64). |
 
 ## Not upgraded yet
 
@@ -83,4 +83,3 @@ The **Dependencies** workflow (`.github/workflows/dependencies.yml`) runs both c
 2. pnpm runs a package's install scripts only if `allowBuilds` in `pnpm-workspace.yaml` allows them. A new package with scripts stops the install until you add it there, as `true` (it needs them, such as a native build) or `false`.
 3. Run `pnpm check`, the tests, and `node deploy/dependency-audit.mjs audit`. For the backend's database libraries, check the schema as above.
 4. On a server, the upgrader's plan lists what the change installs: see [Upgrade](https://github.com/houyhlouis/LLMOJ/wiki/Upgrade#dependency-changes).
-

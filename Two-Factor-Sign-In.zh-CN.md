@@ -55,4 +55,3 @@
 - 身份验证器密钥使用 `two-factor.key` 加密。该文件创建在后端私有密钥目录（`HYHOJ_AI_STATE_DIR`，通常为 `/opt/LLMOJ/data/ai`），与 AI 的 `master.key` 放在一起；`backup.sh` 会备份此目录。**恢复数据库备份时必须同时恢复对应的 `two-factor.key`**：缺少它时，已开启用户的身份验证器验证码将无法使用（后端不会静默创建新密钥）；他们的通行密钥和恢复码仍可使用，管理员也可以为他们关闭两步验证。
 - 升级工具会创建 `user_two_factor` 和 `user_passkey` 两张表。只要仍有账号开启了两步验证，它会拒绝回滚到不支持两步验证的版本，因为旧版本只凭密码就会让这些账号登录。请先为这些账号关闭两步验证，或修复新版本。
 - 通行密钥会校验浏览器报告的网站地址。使用反向代理时，公开访问地址必须是 HTTPS，见 [HTTPS](https://github.com/houyhlouis/LLMOJ/wiki/HTTPS.zh-CN)。
-

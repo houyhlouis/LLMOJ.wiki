@@ -65,4 +65,3 @@ sudo env PATH=/opt/LLMOJ/runtime/node/bin:/opt/LLMOJ/runtime/tooling/node_module
 Cloudflare 版本需要 `CLOUDFLARE_WORKER_NAME` 和 `CLOUDFLARE_ACCOUNT_ID`；发布中国区域页面的阿里云 OSS 版本需要 `ALIYUN_ACCESS_KEY_ID`、`ALIYUN_ACCESS_KEY_SECRET`、`ALIYUN_OSS_BUCKET` 和 `ALIYUN_OSS_ENDPOINT`。见[环境变量](https://github.com/houyhlouis/LLMOJ/wiki/Environment.zh-CN)。不要把这些凭据写进 `settings.json` 或 Wiki。
 
 来源：[build-frontend-offline.mjs](https://github.com/houyhlouis/LLMOJ/blob/main/deploy/build-frontend-offline.mjs)、[settings.json](https://github.com/houyhlouis/LLMOJ/blob/main/packages/bootstrap-config/settings.json)、[build.ts](https://github.com/houyhlouis/LLMOJ/blob/main/packages/bootstrap-config/src/build.ts)、[bootstrap-cloudflare/config.mjs](https://github.com/houyhlouis/LLMOJ/blob/main/apps/bootstrap-cloudflare/config.mjs)、[bootstrap-static/deploy-oss.ts](https://github.com/houyhlouis/LLMOJ/blob/main/apps/bootstrap-static/deploy-oss.ts)。
-

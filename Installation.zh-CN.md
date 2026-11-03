@@ -4,7 +4,7 @@
 
 ## 环境要求
 
-- **操作系统：** Ubuntu 24.04 或 26.04（amd64），运行在普通虚拟机或物理机上。不支持受限的 Docker 或 LXC 容器。
+- **操作系统：** Ubuntu 24.04 或 26.04（amd64 或 arm64，见 [ARM64 服务器](https://github.com/houyhlouis/LLMOJ/wiki/ARM64.zh-CN)），运行在普通虚拟机或物理机上。不支持受限的 Docker 或 LXC 容器。
 - **系统功能：** systemd 254 或更高版本，cgroup v2 并启用 cpu、memory 和 pids 控制器。
 - **在本机评测：** LLMOJ 可用的 CPU 至少 2 个，内存至少 256 MiB。首次构建时有 8 GiB 内存会更顺利。
 - **磁盘空间：** 完整安装需要 30 GiB 空闲空间，仅网页安装需要 10 GiB。
@@ -108,4 +108,3 @@ sudo journalctl -u libreoj-backend -u libreoj-judge -u libreoj-nginx -n 100 --no
 已有的数据库会被检查并保留：如果它不完整或已损坏，安装器会停止，而不会删除、覆盖或重设密码。失败的尝试会保留暂存数据和日志。请阅读安装器指出的日志，解决原因后用相同参数重新运行。不要删除数据库、密钥或安装状态；修复或恢复不完整的数据库之前请先备份。
 
 该工具是安装流程的一部分，不要对正在运行的站点执行它。
-

@@ -49,4 +49,3 @@ Hack 只能从提交详情页发起，支持传统题的普通提交和比赛提
 相关权限为 **查看 Hack 记录**、**发起 Hack** 和 **管理全部 Hack 与参考程序、校验器**。团队资源仍需要团队成员身份和访问权限。
 
 [自测](https://github.com/houyhlouis/LLMOJ/wiki/Self-Evaluation.zh-CN)是 NOI / OI 比赛中另一项预测试功能。升级时的数据库与评测机兼容性见[功能升级](https://github.com/houyhlouis/LLMOJ/wiki/Community-Upgrade.zh-CN)。
-
