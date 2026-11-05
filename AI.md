@@ -158,9 +158,31 @@ A challenge program must pass every official sample. A wrong program must pass a
 
 The generator builds specific legal inputs for each target rather than relying on large random ones. For example, SPFA on a shortest-path problem is a "slow" target only if the limits allow a graph that really makes it time out; programs are never rejected by algorithm name, and valid alternative algorithms are accepted by the real checker.
 
-If a target survives the first final tests, up to 16 further counterexamples are tried. A useful one replaces an ordinary case in the same subtask; the minimum and maximum boundary cases and every existing counterexample are kept, and the number of cases and subtask scores don't change. If a target still survives, generation fails and the data isn't published.
+**Room for counterexamples.** Test cases are shared out by subtask points, so a subtask worth little can get only one or two cases: for example, subtasks worth 98 and 2 points with 5 cases requested get 49 cases and 1. The first two cases of a subtask are its minimum and maximum, so a target that applies only to such a subtask would never get an input built for it. Once the quality plan is known, before any program is written, each such subtask gets enough cases for its targets: in the example, 3 instead of 1 (52 in all). The subtask's points don't change; its cases share them, so each of its cases is worth less than the others. The job says which subtasks it changed and why (`CASE_CAPACITY_ADJUSTED`).
 
-The job shows the differential counts, the second solution's checks, each target's verdict and the test cases that defeated it; `result.testdataQuality.extraAttemptsUsed` records extra attempts. `data.yaml` records the plan (`qualityPlan`), results (`qualityValidation`), final case indices (`finalCaseIndices`) and SHA-256 hashes of the auxiliary programs (`verificationSources`). `seed` is a scenario number, not a random seed: the exported input is the evidence. The auxiliary programs stay private to the job and aren't published with the data.
+**Counterexamples found later.** If a target survives the first final tests, up to 16 further counterexamples are tried. Each one is checked like any final case (input validator, reference solution, second solution) and run against every applicable wrong or slow program, including those already defeated. It then replaces a case in the same subtask, never the minimum or maximum:
+
+- a case that is no target's counterexample, if there is one;
+- otherwise a case that is the counterexample of other targets, only if the new input defeats all of those targets too. Their counterexample moves to it, so no target loses its counterexample.
+
+A counterexample that fits neither isn't placed, and the search goes on. The number of cases and subtask scores never change.
+
+**Small counterexamples.** When a wrong program fails one of the small differential inputs but survives the final tests, that small input is tried first, before any new search. It's used only if it's legal for its subtask, the oracle, the reference solution and the second solution all agreed on it, and it defeats the program. It then replaces a case of its subtask by the same rules.
+
+If a target still survives, generation fails and the data isn't published. The job says whether the search ran out of attempts or found no case it could replace.
+
+**What the counts mean.** The job shows the differential counts and how many **distinct** inputs they were, the second solution's checks, each target's verdict, the test case that defeated it, and on how many of the final cases it was run. A target already defeated isn't run on later cases, so those outcomes stay unknown rather than counted. Repeated inputs are reported, not refused: a problem with few legal small inputs repeats them. The job warns when differential inputs or final cases repeat (`DIFFERENTIAL_INPUTS_REPEATED`, `FINAL_CASES_REPEATED`), since a repeat adds no coverage. Replaced cases say whether their counterexample came from the search or from differential testing, and which targets' counterexample moved to them.
+
+`data.yaml` records:
+
+- the plan (`qualityPlan`);
+- the results (`qualityValidation`): distinct differential inputs (`fuzzDistinct`); which final cases each target was run on and which defeated it (`matrix`); the replacements and the search (`replacements`, `search`);
+- the cases per subtask and any added for counterexamples (`allocation`);
+- the number of distinct final inputs (`corpus.distinct`);
+- the final case indices (`finalCaseIndices`);
+- the SHA-256 hashes of the auxiliary programs (`verificationSources`).
+
+`seed` is a scenario number, not a random seed: the exported input is the evidence. The auxiliary programs stay private to the job and aren't published with the data.
 
 Interactive and communication problems keep their protocol simulation and checks but can't use this independent testing; they get a `TESTDATA_QUALITY_PROTOCOL_UNSUPPORTED` warning. However many tests pass, they can't prove that every wrong or slow program fails, or that the reference solution is correct. All this takes more model calls, money and time; see [AI environment](https://github.com/houyhlouis/LLMOJ/wiki/AI-Environment).
 
@@ -173,15 +195,56 @@ Generating test data replaces a problem's test cases, not how they're judged.
 - **Isolation.** Each program of a job (generators, reference solution, input validator, checker, oracle, second solution and challenges) runs seeing only its own compiled program, never another's: a challenge can't pass by running the reference solution.
 - **In the job.** A finished job says whether it kept, set or replaced the scoring settings, and how its checker, interactor or manager was compiled and limited. `data.yaml` records the scoring decision with its SHA-256 digest (`scoring`), and each program's settings (`executionProfiles`).
 
-AI test data programs run on judges of protocol version 7 or later; see [Distributed judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging#ai).
+AI test data programs run on judges of protocol version 8; see [Distributed judging](https://github.com/houyhlouis/LLMOJ/wiki/Distributed-Judging#ai).
 
 ## Uploads, cancelling and failures
 
 - A job is created only after its files have uploaded successfully. **Cancel upload** stops a preparation or upload, and leaving the page cancels them. Once the server has accepted a job, closing the page doesn't stop it: cancel it in **My AI jobs**. If starting a job timed out, look at **My AI jobs** before importing again.
 - Cancelling can't undo what the provider has already charged or what the job has already published.
-- If the generated `make.cpp` doesn't compile, the model gets one chance to repair it, with the compiler's own messages (up to 8,000 characters). Uploaded checkers, interactors, managers and graders are never rewritten, and keep their own compile options and limits. A second failure, a sample failure or a failed data check fails the job.
+- When a program fails while generating test data, the job repairs the one program it wrote that's at fault, runs the same programs again, or stops for your decision: see [When generation fails](#when-generation-fails). Uploaded checkers, interactors, managers and graders are never rewritten, and keep their own compile options and limits.
 - Solutions are checked for claims about sources and scoring before they're published; this doesn't replace reviewing their algorithms yourself.
 - If a browser can't read a file (for example Firefox installed as a Snap reading files owned by root), copy the file into a folder your desktop user owns. Don't turn off the browser's sandbox.
+
+## When a job is interrupted
+
+If the server restarts while a job generates test data (an upgrade, a crash), the job resumes where it stopped and doesn't start its test data over:
+
+- If its programs were running on a judge machine, the job waits for that same run again. If the judge restarted too, it runs it again with the programs it had already compiled and the inputs it had already generated: the cases made before the restart are kept byte for byte, although generators draw fresh randomness. Their checks are run again.
+- If the site's own judge runs them, the run stops with the restart; when the job resumes, it runs again with the compiled programs and inputs the judge kept.
+- If the run had finished, its result is taken as it is, not made again, even if the job stopped while publishing it.
+
+A job that fails after its run finished (for example because the problem changed meanwhile) keeps that result for 24 hours: retrying with exactly the same programs and settings publishes it instead of generating new data. Any change to a program, the cases or the settings makes a new run, which never takes the old one's result. It takes the compiled programs that didn't change and, while the generator is the same, the inputs it generated: a repaired reference solution is checked on the inputs the old one failed on.
+
+A finished job says where its data was made: on this server or on a judge machine, whether the job collected a finished result again after it stopped, and how many compiled programs and inputs were reused. `data.yaml` records this (`generation.execution`) with the SHA-256 and size of every case (`generation.corpus`), and the published files are exactly those cases.
+
+What a judge keeps for this (each job's compiled programs and each generator's inputs, in its data store under `ai-builds` and `ai-corpus`) is deleted when the job finishes, or a day after it was last used.
+
+## When generation fails
+
+When a program of a test data job fails, the job decides what to do from what failed (see [Failure details](#failure-details)) instead of writing every program again:
+
+- **The infrastructure failed** (the connection to a judge machine, storage or the sandbox, not the programs): the job runs the same programs again, without asking the model, up to 2 times. A correct program (the reference solution, the oracle or the second solution) that went over its time or memory limit is first run again on the kept input; if it doesn't fail again, the job runs everything again instead of rewriting it.
+- **One program the job wrote is at fault**: the job asks the model to repair that program, sending it the failure, the evidence and the program's source. Every other program stays as it is, and so do the plan, the cases, the limits and the checks. For example, a second solution that doesn't compile is repaired without touching the generator, the oracle, the input validator, the reference solution or the checker. Which program is at fault:
+  - a compilation error: the program that didn't compile;
+  - the input validator rejects a statement sample: the validator (samples are legal);
+  - the input validator rejects a generated input: the generator that made it (the validator is never loosened to accept it);
+  - a program crashes, goes over a limit or writes too much: that program;
+  - the reference solution's output differs from an official sample's, compared by a built-in checker: the reference solution;
+  - a checker crashes or accepts malformed output: the checker;
+  - a challenge program isn't a valid one: that challenge, for the same target;
+  - a wrong or slow program wasn't rejected: the generator, given the target to build an input for.
+- **The repair is tested first** against the kept failure: the program is compiled again, or run again on the kept input. If it still fails the same way, the job stops there. Otherwise all the programs run again.
+- **The job stops for your decision** when nothing trusted says which program is wrong, or when the program isn't the job's to change:
+  - the reference solution disagrees with the oracle, or the second solution with the reference solution (all AI-written: none is trusted over the other), or a sample's output with a checker the job wrote: choose the program to repair;
+  - the problem's own checker, interactor or manager failed: fix it in the problem's judging settings, then retry (the job never changes them);
+  - the reference solution is a tutorial's code: you may have it repaired, and it becomes a separate program; the tutorial stays as it is;
+  - no test case could be replaced with a counterexample, the execution budget ran out, or nothing says which program failed;
+  - a repair didn't change the failure, the model proposed the same program or one that isn't valid, or the job used its repairs.
+- **Limits.** A job makes at most 3 repairs by itself and 8 in all. Restarts and retries don't reset these counts. Each repair is one model request, counted in your budgets like any other.
+
+In **My AI jobs**, a job that stopped says why, with **Repair** for each program involved, and **Write all programs again**, which writes every program again from the same plan (what retrying did before). **Run the same programs again** retries with the programs as they are, for example after the infrastructure recovered. **Repairs** lists each repair: the program, the failure it repaired, whether the job made it or you chose it, whether it passed the kept failure, and how the next run ended; a replay that tested a repair says so under **Failure details**. A finished job says how many repairs its data was made after, and `data.yaml` records the SHA-256 of every program the data was made and checked with, and the repairs (`generation.revision`). Repairs are recorded in the audit log (`ai.job.repair`).
+
+The model is never sent the problem's own sample files, only statement samples and what the job's programs made, and configured keys are removed from what it's sent.
 
 ## Failure details
 
@@ -195,9 +258,16 @@ When a run of an AI job's programs fails, the job keeps what failed and the exac
 - **A challenge that wasn't rejected** shows whether the extra search for counterexamples ran out of attempts or couldn't run because no test case could be replaced. A small input it failed during differential testing is shown as a related small counterexample: it isn't exported test data, so it doesn't count as rejecting the program.
 - **A tutorial's solution** that failed its sample check is kept too, marked as such; the job went on with a model-written reference solution.
 
+**Replay** runs a failure's check again with the exact data that was kept: the reference solution against the oracle (or the official sample's output) on the kept input, the input validator on the kept input, a generator with the same subtask and case index, a program on the kept input, or the checker on the kept files. It runs 3 times (a compilation once), where the job's programs run, with the job's programs as they are now and the problem's current settings. Each replay shows:
+
+- **Reproduced** (every run failed the same way), **Not reproduced** (no run failed), **Unstable** (the runs didn't all end the same way) or **Failed another way**, and each run's outcome.
+- Whether it ran the programs that failed or the job's programs as they are now (a retry may have rewritten them: a replay then says whether they still fail on that input), and whether the problem's judging settings changed since.
+
+A failure that isn't about one input (a wrong or slow program that wasn't rejected, the execution budget, the judging infrastructure) or a tutorial's code can't be replayed, nor one whose evidence expired or wasn't kept whole; for interactive and communication problems, only compilations and input validation are. One replay runs at a time for each job and each user, none while the job is queued or running, and the job can't be retried during one. Replays are recorded in the audit log, and a failure keeps its 5 latest.
+
 Only the job's owner sees these, and only while they could still run the job: the AI and test data permissions, and permission to modify the problem. The evidence is kept for **14 days**; the summary stays 90 days without the data. Each kept artifact is at most 16 MiB (only the start of a larger one is kept, and it says so) and 64 MiB per failed run; a job keeps at most 256 MiB and 64 failures, and the whole site 2 GiB. When evidence couldn't be kept (the limits, a storage failure, or a judge machine older than protocol version 6), the failure says so instead of showing data.
 
-The evidence is stored with the site's files, as temporary objects under `temporary/ai-evidence/` that the backend deletes when they expire, and the failures in the `ai_observation` table. On a `web` site, the judge machine uploads the evidence of a failed run before it reports the failure; a failure reported while the backend was restarting is recorded when the job runs again, or by the cleanup every 10 minutes.
+The evidence is stored with the site's files, as temporary objects under `temporary/ai-evidence/` that the backend deletes when they expire, and the failures in the `ai_observation` table. On a `web` site, the judge machine uploads the evidence of a failed run before it reports the failure; a failure reported while the backend was restarting is the outcome the job takes when it runs again (the run isn't made again), or the cleanup every 10 minutes records it.
 
 ## Where AI runs and where keys are kept
 
