@@ -2,7 +2,7 @@
 
 [简体中文](https://github.com/houyhlouis/LLMOJ/wiki/Development.zh-CN) | English | [Wiki home](https://github.com/houyhlouis/LLMOJ/wiki/Home.en)
 
-This page runs LLMOJ from a source checkout for development: a disposable MariaDB, Redis and MinIO of its own, the backend, the frontend's development server, optional sample data, and how to stop and remove it all. Nothing is installed on the system and nothing needs root. To install a site, see [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) instead; building and the test suites are described in the [development guide](https://github.com/houyhlouis/LLMOJ/blob/main/README-DEVELOPMENT.md).
+This page runs LLMOJ from a source checkout for development: a disposable MariaDB, Redis and MinIO of its own, the backend, the frontend's development server, optional sample data, and how to stop and remove it all. Nothing is installed on the system and nothing needs root. To install a site, see [Installation](https://github.com/houyhlouis/LLMOJ/wiki/Installation) instead; building, [Redis locks](https://github.com/houyhlouis/LLMOJ/blob/main/README-DEVELOPMENT.md#redis-locks) and the test suites are described in the [development guide](https://github.com/houyhlouis/LLMOJ/blob/main/README-DEVELOPMENT.md).
 
 ## What you need
 
