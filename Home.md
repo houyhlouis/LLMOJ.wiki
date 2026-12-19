@@ -62,7 +62,7 @@ LLMOJ 是基于 LibreOJ 的在线评测系统，提供 AI 辅助出题功能。�
 | [后端配置](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration.zh-CN) | 后端设置：账号、安全、数据库、邮件、存储、比赛和显示 |
 | [前端配置](https://github.com/houyhlouis/LLMOJ/wiki/Frontend-Configuration.zh-CN) | 本地构建前端；可选的 CDN 设置 |
 | [环境变量](https://github.com/houyhlouis/LLMOJ/wiki/Environment.zh-CN) | 运行、安装和构建用的环境变量；维护脚本 |
-| [发布](https://github.com/houyhlouis/LLMOJ/wiki/Publishing.zh-CN) | 用 GitHub Desktop 应用更新、发布本 Wiki 和创建版本 |
+| [发布](https://github.com/houyhlouis/LLMOJ/wiki/Publishing.zh-CN) | 用 GitHub Desktop 应用更新和发布本 Wiki |
 | [依赖与工具链](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies.zh-CN) | 受支持的 Node.js、pnpm、库和浏览器版本，暂缓升级的部分，自成一体的前端构建，依赖清单与安全通告检查 |
 | [本地开发](https://github.com/houyhlouis/LLMOJ/wiki/Development.zh-CN) | 用一次性的数据库、Redis 和 MinIO 在本机运行后端和前端；示例数据与测试 |
 | [使用 API](https://github.com/houyhlouis/LLMOJ/wiki/API.zh-CN) | 登录方式、错误与请求编号、分页、工作量证明、文件上传和实时评测更新 |

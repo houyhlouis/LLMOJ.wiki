@@ -62,7 +62,7 @@ The member list (`/u`) opens from **View all** in the **Top Users** panel on the
 | [Backend configuration](https://github.com/houyhlouis/LLMOJ/wiki/Backend-Configuration) | Backend settings: accounts, security, database, mail, storage, contests and display |
 | [Frontend configuration](https://github.com/houyhlouis/LLMOJ/wiki/Frontend-Configuration) | Building the frontend locally; optional CDN settings |
 | [Environment](https://github.com/houyhlouis/LLMOJ/wiki/Environment) | Environment variables for running, installing and building; maintenance scripts |
-| [Publishing](https://github.com/houyhlouis/LLMOJ/wiki/Publishing) | Applying updates with GitHub Desktop, publishing this wiki, and releases |
+| [Publishing](https://github.com/houyhlouis/LLMOJ/wiki/Publishing) | Applying updates with GitHub Desktop and publishing this wiki |
 | [Dependencies](https://github.com/houyhlouis/LLMOJ/wiki/Dependencies) | Supported Node.js, pnpm, library and browser versions, what's held back, the self-contained frontend build, the inventory and the advisory check |
 | [Development](https://github.com/houyhlouis/LLMOJ/wiki/Development) | Running the backend and frontend from a checkout with a disposable database, Redis and MinIO; sample data and tests |
 | [Using the API](https://github.com/houyhlouis/LLMOJ/wiki/API) | Signing in, errors and request IDs, pages of results, proof of work, uploads and live judging updates |
